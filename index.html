@@ -13,91 +13,47 @@
       background: #f6f7fb;
       font-synthesis: none;
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 48px 20px;
-      background: radial-gradient(ellipse at top, #e9eaff 0, #f6f7fb 52%);
-    }
-
-    main { width: min(100%, 720px); margin: 0 auto; }
-
+    body { min-height: 100vh; margin: 0; padding: 48px 20px; background: radial-gradient(ellipse at top, #e9eaff 0, #f6f7fb 52%); }
+    main { width: min(100%, 760px); margin: 0 auto; }
     .heading { margin: 0 0 24px; text-align: center; }
     .eyebrow { color: #6558d3; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -.05em; }
     .subtitle { margin: 0; color: #667085; }
-
-    .card {
-      padding: clamp(20px, 5vw, 32px);
-      border: 1px solid #e6e8f0;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, .94);
-      box-shadow: 0 18px 55px rgba(35, 40, 75, .09);
-    }
-
+    .card { padding: clamp(20px, 5vw, 32px); border: 1px solid #e6e8f0; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 18px 55px rgba(35,40,75,.09); }
     label { display: block; margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
     .field { margin-bottom: 20px; }
-    input, textarea {
-      width: 100%;
-      border: 1px solid #d9deea;
-      border-radius: 10px;
-      outline: none;
-      background: #fff;
-      color: #172033;
-      font: inherit;
-      transition: border-color .15s, box-shadow .15s;
-    }
+    input, textarea { width: 100%; border: 1px solid #d9deea; border-radius: 10px; outline: none; background: #fff; color: #172033; font: inherit; transition: border-color .15s, box-shadow .15s; }
     input { min-height: 46px; padding: 0 13px; }
     textarea { min-height: 140px; padding: 13px; resize: vertical; }
-    input:focus, textarea:focus { border-color: #7669e8; box-shadow: 0 0 0 3px rgba(118, 105, 232, .14); }
+    input:focus, textarea:focus { border-color: #7669e8; box-shadow: 0 0 0 3px rgba(118,105,232,.14); }
     input::placeholder, textarea::placeholder { color: #98a1b3; }
-
     .key-row { display: flex; gap: 10px; }
     .key-row input { flex: 1; min-width: 0; }
-    .toggle {
-      flex: 0 0 auto;
-      padding: 0 13px;
-      border: 1px solid #d9deea;
-      border-radius: 10px;
-      background: #fff;
-      color: #465064;
-      font: inherit;
-      cursor: pointer;
-    }
-
+    .toggle, .secondary { flex: 0 0 auto; padding: 0 13px; border: 1px solid #d9deea; border-radius: 10px; background: #fff; color: #465064; font: inherit; cursor: pointer; }
     .hint { margin: 7px 0 0; color: #778197; font-size: .8rem; line-height: 1.5; }
     .notice { margin: 0 0 20px; padding: 12px 14px; border-radius: 10px; background: #f4f2ff; color: #5045a7; font-size: .83rem; line-height: 1.5; }
-
-    .actions { display: flex; gap: 10px; }
-    .actions button {
-      min-height: 46px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 10px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    #submit-button { flex: 1; background: #6558d3; color: white; }
+    .actions, .log-actions { display: flex; gap: 10px; }
+    .actions button, .log-actions button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+    #submit-button { flex: 1; background: #6558d3; color: #fff; }
     #submit-button:hover:not(:disabled) { background: #5548c2; }
-    #cancel-button { background: #f0f1f6; color: #465064; }
+    #cancel-button, .secondary { background: #f0f1f6; color: #465064; }
     button:disabled { cursor: not-allowed; opacity: .6; }
-
     .result { margin-top: 24px; }
     .result-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
     .result-heading label { margin-bottom: 8px; }
     #status { color: #778197; font-size: .8rem; }
     #response { min-height: 100px; margin: 0; padding: 15px; overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid #e6e8f0; border-radius: 10px; background: #fafbfe; line-height: 1.6; }
     #usage { margin: 8px 0 0; color: #778197; font-size: .8rem; }
-
-    @media (max-width: 480px) {
-      body { padding: 32px 14px; }
-      .actions { flex-direction: column; }
-      .actions button { width: 100%; }
-    }
+    .diagnostics { margin-top: 26px; padding-top: 20px; border-top: 1px solid #e6e8f0; }
+    .diagnostics-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .diagnostics-head label { margin: 0; }
+    .log-actions { flex-wrap: wrap; }
+    .log-actions button { min-height: 36px; padding: 0 12px; font-size: .82rem; }
+    #copy-logs { background: #6558d3; color: white; }
+    #logs { min-height: 150px; max-height: 320px; overflow: auto; margin: 0; padding: 13px; border: 1px solid #d9deea; border-radius: 10px; background: #111827; color: #d7e2f2; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .log-note { margin: 7px 0 0; color: #778197; font-size: .78rem; line-height: 1.5; }
+    @media (max-width: 480px) { body { padding: 32px 14px; } .actions { flex-direction: column; } .actions button { width: 100%; } .diagnostics-head { align-items: flex-start; flex-direction: column; } }
   </style>
 </head>
 <body>
@@ -107,7 +63,6 @@
       <h1>ИИ-ассистент</h1>
       <p class="subtitle">Введите запрос и получите ответ от модели.</p>
     </header>
-
     <section class="card" aria-label="Форма запроса к ИИ">
       <form id="prompt-form">
         <div class="field">
@@ -116,48 +71,106 @@
             <input id="api-key" name="apiKey" type="password" placeholder="sk-or-v1-…" autocomplete="off" required>
             <button class="toggle" id="toggle-key" type="button" aria-label="Показать API-ключ">Показать</button>
           </div>
-          <p class="hint">Получите ключ в личном кабинете OpenRouter. Он используется только для этого запроса и не сохраняется.</p>
+          <p class="hint">Ключ используется только для запросов из этой страницы и никогда не включается в диагностические логи.</p>
         </div>
-
         <div class="field">
           <label for="model">Модель</label>
           <input id="model" name="model" type="text" value="google/gemma-4-31b-it:free" required>
+          <p class="hint">Нажмите «Проверить модель», чтобы найти точный ID в доступном для ключа каталоге.</p>
         </div>
-
         <div class="field">
           <label for="prompt">Ваш запрос</label>
           <textarea id="prompt" name="prompt" placeholder="Например: Сколько букв r в слове strawberry?" required></textarea>
         </div>
-
-        <p class="notice"><strong>Важно:</strong> запрос отправляется напрямую из браузера в OpenRouter. Не используйте эту страницу на общедоступном устройстве и не публикуйте введённый API-ключ.</p>
-
+        <p class="notice"><strong>Важно:</strong> запрос идёт напрямую из браузера в OpenRouter. Не используйте эту страницу на общедоступном устройстве.</p>
         <div class="actions">
           <button id="submit-button" type="submit">Отправить запрос</button>
+          <button id="check-model" class="secondary" type="button">Проверить модель</button>
           <button id="cancel-button" type="button" hidden>Остановить</button>
         </div>
       </form>
-
       <section class="result" aria-live="polite">
-        <div class="result-heading">
-          <label for="response">Ответ</label>
-          <span id="status">Готов к работе</span>
-        </div>
+        <div class="result-heading"><label for="response">Ответ</label><span id="status">Готов к работе</span></div>
         <pre id="response">Ответ модели появится здесь.</pre>
         <p id="usage"></p>
       </section>
+      <section class="diagnostics" aria-label="Диагностические логи">
+        <div class="diagnostics-head">
+          <label for="logs">Диагностика</label>
+          <div class="log-actions">
+            <button id="copy-logs" type="button">Скопировать логи</button>
+            <button id="clear-logs" class="secondary" type="button">Очистить</button>
+          </div>
+        </div>
+        <pre id="logs" aria-live="polite">Логи запросов появятся здесь. Ключ и текст запроса не записываются.</pre>
+        <p class="log-note">В логах будут HTTP-статус, время ответа, ID запроса OpenRouter, безопасная часть ошибки и подсказка. Перед отправкой логов проверьте, что там нет личных данных.</p>
+      </section>
     </section>
   </main>
-
   <script>
     const form = document.querySelector("#prompt-form");
     const apiKeyInput = document.querySelector("#api-key");
     const toggleKeyButton = document.querySelector("#toggle-key");
     const submitButton = document.querySelector("#submit-button");
+    const checkModelButton = document.querySelector("#check-model");
     const cancelButton = document.querySelector("#cancel-button");
     const responseOutput = document.querySelector("#response");
     const statusOutput = document.querySelector("#status");
     const usageOutput = document.querySelector("#usage");
+    const logsOutput = document.querySelector("#logs");
     let activeController = null;
+    const logLines = [];
+
+    function log(level, message, details = {}) {
+      const entry = { time: new Date().toISOString(), level, message, ...details };
+      const line = JSON.stringify(entry);
+      logLines.push(line);
+      logsOutput.textContent = logLines.join("\n");
+      logsOutput.scrollTop = logsOutput.scrollHeight;
+    }
+
+    function safeRequestId(headers) {
+      return headers.get("x-request-id") || headers.get("x-openrouter-request-id") || null;
+    }
+
+    function errorHint(status, apiError, model) {
+      const message = String(apiError?.message || "").toLowerCase();
+      const code = String(apiError?.code || "").toLowerCase();
+      const providerCode = apiError?.metadata?.provider_code ?? apiError?.metadata?.provider_name ?? null;
+      if (status === 401 || status === 403) return "Проверьте API-ключ, его ограничения и доступ проекта/аккаунта. Не отправляйте сам ключ в логах.";
+      if (status === 404) return `Проверьте точный ID модели «${model}» кнопкой «Проверить модель». Если модель найдена в каталоге, смотрите сообщение/код провайдера ниже.`;
+      if (status === 429) {
+        if (providerCode || message.includes("provider") || message.includes("rate limit")) return "429 может быть лимитом провайдера модели, а не исчерпанием баланса. Подождите, проверьте provider_code и попробуйте другую доступную модель/маршрут.";
+        return "429 означает ограничение частоты/квоты на этом маршруте. Наличие $10 не отменяет лимиты запросов и лимиты провайдера; проверьте тело ошибки и Retry-After.";
+      }
+      if (status === 402) return "Проверьте баланс, выбранный тариф/модель и настройки лимита расходов аккаунта.";
+      if (status === 400) return "Запрос не принят: проверьте модель и параметры. Сообщение API ниже обычно указывает конкретное поле.";
+      if (status === 0) return "Сетевой сбой или CORS: проверьте интернет, расширения браузера и доступность OpenRouter. Подробности браузера могут быть ограничены.";
+      if (code) return `API вернул код ошибки ${code}; используйте сообщение и метаданные ниже для уточнения.`;
+      return "Сохраните логи и проверьте тело ответа API; повторите позже, если это временная ошибка провайдера.";
+    }
+
+    async function readErrorBody(response) {
+      const text = await response.text();
+      if (!text) return { raw: "(пустое тело ответа)" };
+      try {
+        const parsed = JSON.parse(text);
+        const error = parsed.error || parsed;
+        return {
+          message: error.message || null,
+          code: error.code ?? null,
+          type: error.type ?? null,
+          metadata: error.metadata ? {
+            provider_name: error.metadata.provider_name ?? null,
+            provider_code: error.metadata.provider_code ?? null,
+            raw: error.metadata.raw ? String(error.metadata.raw).slice(0, 1000) : undefined
+          } : undefined,
+          raw: !error.message ? text.slice(0, 1500) : undefined
+        };
+      } catch {
+        return { raw: text.slice(0, 1500) };
+      }
+    }
 
     toggleKeyButton.addEventListener("click", () => {
       const showing = apiKeyInput.type === "text";
@@ -166,12 +179,72 @@
       toggleKeyButton.setAttribute("aria-label", showing ? "Показать API-ключ" : "Скрыть API-ключ");
     });
 
+    document.querySelector("#clear-logs").addEventListener("click", () => {
+      logLines.length = 0;
+      logsOutput.textContent = "Логи очищены.";
+    });
+
+    document.querySelector("#copy-logs").addEventListener("click", async () => {
+      const text = logLines.join("\n") || "Логи пока пусты.";
+      try {
+        await navigator.clipboard.writeText(text);
+        log("INFO", "Диагностические логи скопированы в буфер обмена.");
+      } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = text;
+        document.body.append(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        log(copied ? "INFO" : "WARN", copied ? "Логи скопированы." : "Не удалось скопировать автоматически; выделите и скопируйте текст из блока логов.");
+      }
+    });
+
     cancelButton.addEventListener("click", () => activeController?.abort());
+
+    checkModelButton.addEventListener("click", async () => {
+      const apiKey = apiKeyInput.value.trim();
+      const model = document.querySelector("#model").value.trim();
+      if (!apiKey || !model) {
+        log("WARN", "Проверка модели не запущена: введите API-ключ и ID модели.");
+        statusOutput.textContent = "Нужны ключ и модель";
+        return;
+      }
+      checkModelButton.disabled = true;
+      statusOutput.textContent = "Проверяю каталог моделей…";
+      const started = performance.now();
+      log("INFO", "Проверяю модель в каталоге OpenRouter.", { model, endpoint: "GET /api/v1/models" });
+      try {
+        const response = await fetch("https://openrouter.ai/api/v1/models", { headers: { "Authorization": `Bearer ${apiKey}` } });
+        const elapsedMs = Math.round(performance.now() - started);
+        if (!response.ok) {
+          const body = await readErrorBody(response);
+          const retryAfter = response.headers.get("retry-after");
+          log("ERROR", "Не удалось получить каталог моделей.", { httpStatus: response.status, elapsedMs, requestId: safeRequestId(response.headers), retryAfter, error: body, hint: errorHint(response.status, body, model) });
+          statusOutput.textContent = `Каталог: HTTP ${response.status}`;
+          return;
+        }
+        const payload = await response.json();
+        const found = (payload.data || []).find((item) => item.id === model);
+        if (found) {
+          log("INFO", "Модель найдена в каталоге.", { model: found.id, contextLength: found.context_length ?? null, promptPrice: found.pricing?.prompt ?? null, completionPrice: found.pricing?.completion ?? null, elapsedMs, requestId: safeRequestId(response.headers) });
+          statusOutput.textContent = "Модель найдена";
+        } else {
+          const similar = (payload.data || []).filter((item) => item.id.toLowerCase().includes(model.toLowerCase().split(":")[0])).slice(0, 8).map((item) => item.id);
+          log("WARN", "Точного ID модели нет в каталоге, доступном этому API-ключу.", { model, similarModels: similar, catalogSize: payload.data?.length ?? null, elapsedMs, requestId: safeRequestId(response.headers), hint: "Скопируйте точный ID из similarModels или найдите бесплатную/платную модель, доступную ключу." });
+          statusOutput.textContent = "Модель не найдена";
+        }
+      } catch (error) {
+        log("ERROR", "Сбой при проверке каталога моделей.", { model, elapsedMs: Math.round(performance.now() - started), errorName: error.name, errorMessage: error.message, hint: errorHint(0, {}, model) });
+        statusOutput.textContent = "Ошибка проверки модели";
+      } finally {
+        checkModelButton.disabled = false;
+      }
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
       const apiKey = apiKeyInput.value.trim();
       const model = document.querySelector("#model").value.trim();
       const prompt = document.querySelector("#prompt").value.trim();
@@ -179,80 +252,89 @@
 
       activeController = new AbortController();
       submitButton.disabled = true;
+      checkModelButton.disabled = true;
       cancelButton.hidden = false;
       responseOutput.textContent = "";
       usageOutput.textContent = "";
       statusOutput.textContent = "Получаю ответ…";
+      const started = performance.now();
+      const endpoint = "https://openrouter.ai/api/v1/chat/completions";
+      log("INFO", "Отправляю запрос.", { method: "POST", endpoint, model, promptCharacters: prompt.length, stream: true, note: "Ключ и текст запроса намеренно не записываются." });
 
       try {
-        const result = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        const result = await fetch(endpoint, {
           method: "POST",
-          headers: {
-            "Authorization": `Bearer ${apiKey}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: "user", content: prompt }],
-            stream: true,
-            stream_options: { include_usage: true }
-          }),
+          headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], stream: true, stream_options: { include_usage: true } }),
           signal: activeController.signal
         });
-
+        const elapsedMs = Math.round(performance.now() - started);
         if (!result.ok) {
-          const detail = await result.json().catch(() => null);
-          throw new Error(detail?.error?.message || `Ошибка запроса (${result.status})`);
+          const apiError = await readErrorBody(result);
+          const retryAfter = result.headers.get("retry-after");
+          const requestId = safeRequestId(result.headers);
+          log("ERROR", "OpenRouter вернул ошибку для запроса.", { httpStatus: result.status, statusText: result.statusText, elapsedMs, requestId, retryAfter, error: apiError, hint: errorHint(result.status, apiError, model) });
+          const details = [apiError.message, apiError.code && `код: ${apiError.code}`, apiError.metadata?.provider_code && `код провайдера: ${apiError.metadata.provider_code}`, retryAfter && `повторить через: ${retryAfter} сек.`, requestId && `request ID: ${requestId}`].filter(Boolean).join("\n");
+          throw new Error(`HTTP ${result.status}: ${details || apiError.raw || result.statusText}`);
         }
         if (!result.body) throw new Error("Браузер не поддерживает потоковый ответ.");
+        log("INFO", "HTTP-ответ успешен; читаю поток.", { httpStatus: result.status, elapsedMs, requestId: safeRequestId(result.headers), contentType: result.headers.get("content-type") });
 
         const reader = result.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
         let usage = null;
-
         while (true) {
           const { value, done } = await reader.read();
           buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
           const lines = buffer.split("\n");
           buffer = lines.pop() || "";
-
           for (const rawLine of lines) {
             const line = rawLine.trim();
             if (!line.startsWith("data:")) continue;
             const payload = line.slice(5).trim();
             if (!payload || payload === "[DONE]") continue;
-
             let chunk;
-            try { chunk = JSON.parse(payload); } catch { continue; }
+            try { chunk = JSON.parse(payload); } catch {
+              log("WARN", "Не удалось разобрать событие потока как JSON.", { sample: payload.slice(0, 300) });
+              continue;
+            }
+            if (chunk.error) {
+              log("ERROR", "Ошибка пришла внутри потока.", { error: { message: chunk.error.message, code: chunk.error.code, metadata: chunk.error.metadata } });
+              throw new Error(chunk.error.message || "OpenRouter сообщил ошибку в потоке.");
+            }
             const content = chunk.choices?.[0]?.delta?.content;
             if (typeof content === "string") responseOutput.textContent += content;
-            else if (Array.isArray(content)) {
-              for (const part of content) if (part.type === "text") responseOutput.textContent += part.text || "";
-            }
+            else if (Array.isArray(content)) for (const part of content) if (part.type === "text") responseOutput.textContent += part.text || "";
             if (chunk.usage) usage = chunk.usage;
           }
-
           if (done) break;
         }
-
         statusOutput.textContent = "Готово";
         if (usage) {
           const reasoningTokens = usage.completion_tokens_details?.reasoning_tokens;
           usageOutput.textContent = `Токены: ${usage.total_tokens ?? "—"}${reasoningTokens != null ? ` · reasoning: ${reasoningTokens}` : ""}`;
+          log("INFO", "Поток завершён.", { totalTokens: usage.total_tokens ?? null, promptTokens: usage.prompt_tokens ?? null, completionTokens: usage.completion_tokens ?? null, reasoningTokens: reasoningTokens ?? null, totalElapsedMs: Math.round(performance.now() - started) });
+        } else {
+          log("WARN", "Поток завершён, но поле usage не пришло.", { totalElapsedMs: Math.round(performance.now() - started), hint: "Провайдер может не передавать usage в финальном чанке." });
         }
         if (!responseOutput.textContent) responseOutput.textContent = "Модель вернула пустой ответ.";
       } catch (error) {
         if (error.name === "AbortError") {
           statusOutput.textContent = "Запрос остановлен";
+          log("WARN", "Запрос остановлен пользователем.", { elapsedMs: Math.round(performance.now() - started) });
           if (!responseOutput.textContent) responseOutput.textContent = "Генерация остановлена.";
         } else {
           statusOutput.textContent = "Не удалось получить ответ";
           responseOutput.textContent = error.message || "Произошла неизвестная ошибка.";
+          if (!logLines.some((line) => line.includes('"message":"OpenRouter вернул ��шибку для запроса."'))) {
+            log("ERROR", "Сетевая ошибка или сбой чтения потока.", { elapsedMs: Math.round(performance.now() - started), errorName: error.name, errorMessage: error.message, hint: errorHint(0, {}, model) });
+          }
         }
       } finally {
         activeController = null;
         submitButton.disabled = false;
+        checkModelButton.disabled = false;
         cancelButton.hidden = true;
       }
     });
